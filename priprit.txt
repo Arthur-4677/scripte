@@ -1,0 +1,28 @@
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui -- precisa ser CoreGui para aparecer em qualquer jogo
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Parent = ScreenGui
+MainFrame.Size = UDim2.new(0, 300, 0, 200)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)  
+ 
+local scripts = {
+    {name = "Speed Hack", func = function()
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 50
+    end},
+    {name = "Jump Boost", func = function()
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = 150
+    end}
+}
+
+for i, scriptInfo in ipairs(scripts) do
+    local button = Instance.new("TextButton")
+    button.Parent = MainFrame
+    button.Size = UDim2.new(1, -10, 0, 30)
+    button.Position = UDim2.new(0, 5, 0, (i-1)*35)
+    button.Text = scriptInfo.name
+    button.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+
+    button.MouseButton1Click:Connect(scriptInfo.func)
+end
