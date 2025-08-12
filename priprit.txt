@@ -26,3 +26,29 @@ for i, scriptInfo in ipairs(scripts) do
 
     button.MouseButton1Click:Connect(scriptInfo.func)
 end
+
+table.insert(scripts, {
+    name = "Flying",
+    func = function()
+        local player = game.Players.LocalPlayer
+        local mouse = player:GetMouse()
+        local flying = true
+
+        local torso = player.Character:FindFirstChild("HumanoidRootPart")
+        local bp = Instance.new("BodyPosition", torso)
+        local bg = Instance.new("BodyGyro", torso)
+
+        bp.MaxForce = Vector3.new(400000, 400000, 400000)
+        bg.MaxTorque = Vector3.new(400000, 400000, 400000)
+
+        -- Loop de voo
+        game:GetService("RunService").RenderStepped:Connect(function()
+            if flying then
+                bp.Position = bp.Position + (mouse.Hit.p - bp.Position).unit * 1
+            else
+                bp:Destroy()
+                bg:Destroy()
+            end
+        end)
+    end
+})
